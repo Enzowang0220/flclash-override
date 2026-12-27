@@ -590,6 +590,13 @@ function main(config) {
     topInjectedRules.push("AND,((NETWORK,UDP),(DST-PORT,853)),REJECT");
   }
 
+  // Telegram 固定走国外网站: 进程名 + 域名集 + 官方 IP 段, 防机场规则把它映射到 AI 组
+  topInjectedRules.push("PROCESS-NAME,org.telegram.messenger," + WEB_GROUP.name);
+  topInjectedRules.push("GEOSITE,telegram," + WEB_GROUP.name);
+  ["91.105.192.0/23","91.108.4.0/22","91.108.8.0/22","91.108.12.0/22","91.108.16.0/22","91.108.20.0/22","91.108.56.0/22","149.154.160.0/20","185.76.151.0/24","95.161.64.0/20"].forEach(function(cidr) {
+    topInjectedRules.push("IP-CIDR," + cidr + "," + WEB_GROUP.name + ",no-resolve");
+  });
+
   topInjectedRules.push("IP-CIDR,1.1.1.1/32," + AI_GROUP.name + ",no-resolve");
   topInjectedRules.push("IP-CIDR,1.0.0.1/32," + AI_GROUP.name + ",no-resolve");
   topInjectedRules.push("IP-CIDR,8.8.8.8/32," + AI_GROUP.name + ",no-resolve");
