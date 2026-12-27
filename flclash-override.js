@@ -346,9 +346,9 @@ function main(config) {
 
   var webProxies = dedupe([AI_GROUP.name]
     .concat(countryStableNames)
-    .concat(cleanUngroupedNodes)
+    .concat(ungroupedNodes)
     .concat(["DIRECT"])
-    .concat(cleanNames));
+    .concat(realNames));
 
   var mediaLead = hkStableName ? [AI_GROUP.name, hkStableName] : [AI_GROUP.name];
   var mediaProxies = dedupe(mediaLead
@@ -376,7 +376,7 @@ function main(config) {
       type: "select",
       icon: WEB_GROUP.icon,
       proxies: webProxies
-    }, globalProviderFields),
+    }, mediaProviderFields),
     Object.assign({
       name: MEDIA_GROUP.name,
       type: "select",
