@@ -597,6 +597,10 @@ function main(config) {
       topInjectedRules.push("DOMAIN-SUFFIX," + d + "," + ADBLOCK_GROUP);
     });
     topInjectedRules.push("DOMAIN-SUFFIX,ximalaya.com,DIRECT");
+    // 腾讯广告联盟 (anti-AD 未收 gdt.qq.com, 2026-12-31 QQ音乐开屏实测)
+    ["gdt.qq.com","sdkreport.e.qq.com","pgdt.gtimg.cn"].forEach(function(d) {
+      topInjectedRules.push("DOMAIN-SUFFIX," + d + "," + ADBLOCK_GROUP);
+    });
     topInjectedRules.push("GEOSITE,category-ads-all," + ADBLOCK_GROUP);
     if (ENABLE_ANTI_AD) {
       // anti-AD 误伤放行: AI 统计域名走 AI 组, 推送域名直连 (须在 RULE-SET 之前)
