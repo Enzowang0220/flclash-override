@@ -597,10 +597,16 @@ function main(config) {
       topInjectedRules.push("DOMAIN-SUFFIX," + d + "," + ADBLOCK_GROUP);
     });
     topInjectedRules.push("DOMAIN-SUFFIX,ximalaya.com,DIRECT");
-    // 腾讯广告联盟 (anti-AD 未收 gdt.qq.com, 2026-12-31 QQ音乐开屏实测)
-    ["gdt.qq.com","sdkreport.e.qq.com","pgdt.gtimg.cn"].forEach(function(d) {
-      topInjectedRules.push("DOMAIN-SUFFIX," + d + "," + ADBLOCK_GROUP);
+    // B站商业广告域名 (开屏素材走 hdslb 同域拦不了, 此条试)
+    topInjectedRules.push("DOMAIN-SUFFIX,cm.bilibili.com," + ADBLOCK_GROUP);
+    // QQ音乐/网易云在进程直连名单里, 广告域名须用 AND 规则插到进程规则之前
+    var scoped = [];
+    ["com.tencent.qqmusic","QQMusic","QQMusic.exe","com.netease.cloudmusic","NeteaseMusic","cloudmusic.exe"].forEach(function(p) {
+      ["gdt.qq.com","e.qq.com","pgdt.gtimg.cn","gdtimg.com","ugdtimg.com"].forEach(function(d) {
+        scoped.push("AND,((PROCESS-NAME," + p + "),(DOMAIN-SUFFIX," + d + "))," + ADBLOCK_GROUP);
+      });
     });
+    Array.prototype.unshift.apply(topInjectedRules, scoped);
     topInjectedRules.push("GEOSITE,category-ads-all," + ADBLOCK_GROUP);
     if (ENABLE_ANTI_AD) {
       // anti-AD 误伤放行: AI 统计域名走 AI 组, 推送域名直连 (须在 RULE-SET 之前)
