@@ -602,7 +602,7 @@ function main(config) {
     // QQ音乐/网易云在进程直连名单里, 广告域名须用 AND 规则插到进程规则之前
     var scoped = [];
     ["com.tencent.qqmusic","QQMusic","QQMusic.exe","com.netease.cloudmusic","NeteaseMusic","cloudmusic.exe"].forEach(function(p) {
-      ["gdt.qq.com","e.qq.com","pgdt.gtimg.cn","gdtimg.com","ugdtimg.com","ad.tencentmusic.com","adcdn.tencentmusic.com","adclick.tencentmusic.com","adexpo.tencentmusic.com","adstats.tencentmusic.com","ssp.tencentmusic.com"].forEach(function(d) {
+      ["gdt.qq.com","e.qq.com","pgdt.gtimg.cn","gdtimg.com","ugdtimg.com"].forEach(function(d) {
         scoped.push("AND,((PROCESS-NAME," + p + "),(DOMAIN-SUFFIX," + d + "))," + ADBLOCK_GROUP);
       });
     });
