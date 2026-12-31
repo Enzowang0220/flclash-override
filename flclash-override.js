@@ -589,7 +589,7 @@ function main(config) {
   if (ENABLE_ADBLOCK) {
     // 卡片分组: REJECT=开(拦截) / DIRECT=关(放行), FlClash 里点选切换
     var ADBLOCK_GROUP = "🚫 去广告";
-    config["proxy-groups"].unshift({
+    config["proxy-groups"].push({
       name: ADBLOCK_GROUP, type: "select", proxies: ["REJECT", "DIRECT"]
     });
     // 喜马拉雅广告/埋点域名 (anti-AD 2026-12-29 实锤清单, 不含 mobwsa 防首页接口误伤)
