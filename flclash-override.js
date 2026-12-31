@@ -585,14 +585,19 @@ function main(config) {
   });
 
   var ENABLE_ADBLOCK = true;   // 去广告总开关
-  var ENABLE_ANTI_AD = true;  // anti-AD 规则集(10万+条, 可能误杀), 广告仍多时再开
+  var ENABLE_ANTI_AD = true;   // anti-AD 规则集(10万+条, 可能误杀)
   if (ENABLE_ADBLOCK) {
+    // 卡片分组: REJECT=开(拦截) / DIRECT=关(放行), FlClash 里点选切换
+    var ADBLOCK_GROUP = "🚫 去广告";
+    config["proxy-groups"].unshift({
+      name: ADBLOCK_GROUP, type: "select", proxies: ["REJECT", "DIRECT"]
+    });
     // 喜马拉雅广告/埋点域名 (anti-AD 2026-12-29 实锤清单, 不含 mobwsa 防首页接口误伤)
     ["ad.ximalaya.com","adse.ximalaya.com","adse.wsa.ximalaya.com","adse.test.ximalaya.com","adbehavior.ximalaya.com","adbs.ximalaya.com","adsebs.ximalaya.com","adsehera.ximalaya.com","adwbs.ximalaya.com","dns.ximalaya.com","linkeye.ximalaya.com","xdcs-collector.ximalaya.com"].forEach(function(d) {
-      topInjectedRules.push("DOMAIN-SUFFIX," + d + ",REJECT");
+      topInjectedRules.push("DOMAIN-SUFFIX," + d + "," + ADBLOCK_GROUP);
     });
     topInjectedRules.push("DOMAIN-SUFFIX,ximalaya.com,DIRECT");
-    topInjectedRules.push("GEOSITE,category-ads-all,REJECT");
+    topInjectedRules.push("GEOSITE,category-ads-all," + ADBLOCK_GROUP);
     if (ENABLE_ANTI_AD) {
       // anti-AD 误伤放行: AI 统计域名走 AI 组, 推送域名直连 (须在 RULE-SET 之前)
       ["events.statsigapi.net","featuregates.org","gvt2.com"].forEach(function(d) {
@@ -605,7 +610,7 @@ function main(config) {
         anti_ad: { type: "http", behavior: "domain", format: "yaml",
           url: "https://anti-ad.net/clash.yaml", path: "./ruleset/anti-ad.yaml", interval: 86400 }
       });
-      topInjectedRules.push("RULE-SET,anti_ad,REJECT");
+      topInjectedRules.push("RULE-SET,anti_ad," + ADBLOCK_GROUP);
     }
   }
 
