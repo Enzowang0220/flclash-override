@@ -584,6 +584,24 @@ function main(config) {
     topInjectedRules.push("PROCESS-NAME," + p + ",DIRECT");
   });
 
+  var ENABLE_ADBLOCK = true;   // 去广告总开关
+  var ENABLE_ANTI_AD = false;  // anti-AD 规则集(10万+条, 可能误杀), 广告仍多时再开
+  if (ENABLE_ADBLOCK) {
+    // 喜马拉雅广告/埋点域名 (anti-AD 2026-12-29 实锤清单, 不含 mobwsa 防首页接口误伤)
+    ["ad.ximalaya.com","adse.ximalaya.com","adse.wsa.ximalaya.com","adse.test.ximalaya.com","adbehavior.ximalaya.com","adbs.ximalaya.com","adsebs.ximalaya.com","adsehera.ximalaya.com","adwbs.ximalaya.com","dns.ximalaya.com","linkeye.ximalaya.com","location.ximalaya.com","xdcs-collector.ximalaya.com"].forEach(function(d) {
+      topInjectedRules.push("DOMAIN-SUFFIX," + d + ",REJECT");
+    });
+    topInjectedRules.push("DOMAIN-SUFFIX,ximalaya.com,DIRECT");
+    topInjectedRules.push("GEOSITE,category-ads-all,REJECT");
+    if (ENABLE_ANTI_AD) {
+      config["rule-providers"] = Object.assign({}, config["rule-providers"], {
+        anti_ad: { type: "http", behavior: "domain", format: "yaml",
+          url: "https://anti-ad.net/clash.yaml", path: "./ruleset/anti-ad.yaml", interval: 86400 }
+      });
+      topInjectedRules.push("RULE-SET,anti_ad,REJECT");
+    }
+  }
+
   if (BLOCK_OVERSEAS_QUIC) {
     topInjectedRules.push("AND,((NETWORK,UDP),(DST-PORT,443),(NOT,((GEOSITE,cn))),(NOT,((GEOIP,cn,no-resolve)))),REJECT");
     topInjectedRules.push("AND,((NETWORK,TCP),(DST-PORT,853)),REJECT");
