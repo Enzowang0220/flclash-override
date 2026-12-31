@@ -587,10 +587,10 @@ function main(config) {
   var ENABLE_ADBLOCK = true;   // 去广告总开关
   var ENABLE_ANTI_AD = true;   // anti-AD 规则集(10万+条, 可能误杀)
   if (ENABLE_ADBLOCK) {
-    // 卡片分组: REJECT=开(拦截) / DIRECT=关(放行), FlClash 里点选切换
+    // 卡片分组: REJECT=开(拦截) / PASS=关(跳过,走原分流), FlClash 里点选切换
     var ADBLOCK_GROUP = "🚫 去广告";
     config["proxy-groups"].push({
-      name: ADBLOCK_GROUP, type: "select", proxies: ["REJECT", "DIRECT"]
+      name: ADBLOCK_GROUP, type: "select", proxies: ["REJECT", "PASS"]
     });
     // 喜马拉雅广告/埋点域名 (anti-AD 2026-12-29 实锤清单, 不含 mobwsa 防首页接口误伤)
     ["ad.ximalaya.com","adse.ximalaya.com","adse.wsa.ximalaya.com","adse.test.ximalaya.com","adbehavior.ximalaya.com","adbs.ximalaya.com","adsebs.ximalaya.com","adsehera.ximalaya.com","adwbs.ximalaya.com","dns.ximalaya.com","linkeye.ximalaya.com","xdcs-collector.ximalaya.com"].forEach(function(d) {
