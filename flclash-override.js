@@ -585,7 +585,7 @@ function main(config) {
   });
 
   var ENABLE_ADBLOCK = true;   // 去广告总开关
-  var ENABLE_ANTI_AD = false;  // anti-AD 规则集(10万+条, 可能误杀), 广告仍多时再开
+  var ENABLE_ANTI_AD = true;  // anti-AD 规则集(10万+条, 可能误杀), 广告仍多时再开
   if (ENABLE_ADBLOCK) {
     // 喜马拉雅广告/埋点域名 (anti-AD 2026-12-29 实锤清单, 不含 mobwsa 防首页接口误伤)
     ["ad.ximalaya.com","adse.ximalaya.com","adse.wsa.ximalaya.com","adse.test.ximalaya.com","adbehavior.ximalaya.com","adbs.ximalaya.com","adsebs.ximalaya.com","adsehera.ximalaya.com","adwbs.ximalaya.com","dns.ximalaya.com","linkeye.ximalaya.com","xdcs-collector.ximalaya.com"].forEach(function(d) {
