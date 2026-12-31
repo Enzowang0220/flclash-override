@@ -610,7 +610,7 @@ function main(config) {
     topInjectedRules.push("GEOSITE,category-ads-all," + ADBLOCK_GROUP);
     if (ENABLE_ANTI_AD) {
       // anti-AD 误伤放行: AI 统计域名走 AI 组, 推送域名直连 (须在 RULE-SET 之前)
-      ["events.statsigapi.net","featuregates.org","gvt2.com"].forEach(function(d) {
+      ["events.statsigapi.net","statsig.anthropic.com","featuregates.org","gvt2.com"].forEach(function(d) {
         topInjectedRules.push("DOMAIN-SUFFIX," + d + "," + AI_GROUP.name);
       });
       ["jpush.cn","igexin.com","msg.umeng.com"].forEach(function(d) {
